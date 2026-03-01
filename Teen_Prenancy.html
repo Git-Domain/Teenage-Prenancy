@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Her Story — Teenage Pregnancy Awareness</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1a0810;
+    --bg2: #210d15;
+    --pink: #d4476a;
+    --pink-light: #a03050;
+    --pink-pale: rgba(212,71,106,0.12);
+    --pink-deep: #b03058;
+    --pink-bright: #e85c7a;
+    --pink-glow: rgba(212,71,106,0.25);
+    --text: #f5e8ec;
+    --muted: #b08090;
+    --border: rgba(212,71,106,0.18);
+    --white: #1f0d14;
+    --card: #1e0c13;
+    --gold: #e8b4a0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* Subtle noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+    pointer-events: none; opacity: .5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.4rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(26,8,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1.5rem; font-weight: 300;
+    color: var(--pink-bright);
+    letter-spacing: 0.04em;
+    text-shadow: 0 0 30px var(--pink-glow);
+  }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a {
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; font-weight: 400;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--pink-bright); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(212,71,106,0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(212,71,106,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-kicker {
+    font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--pink); margin-bottom: 1.8rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    animation: fadeUp 0.9s 0.1s both;
+  }
+  .hero-kicker::before {
+    content: '';
+    display: block; width: 32px; height: 1px; background: var(--pink);
+    box-shadow: 0 0 8px var(--pink-glow);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300; line-height: 1.1;
+    letter-spacing: -0.01em;
+    animation: fadeUp 0.9s 0.25s both;
+    color: var(--text);
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--pink-bright);
+    display: block;
+    text-shadow: 0 0 40px rgba(232,92,122,0.4);
+  }
+  .hero-body {
+    font-size: 1rem; color: var(--muted); line-height: 1.9;
+    max-width: 420px; margin: 2rem 0 3rem;
+    animation: fadeUp 0.9s 0.4s both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.9s 0.55s both;
+  }
+  .btn-fill {
+    background: linear-gradient(135deg, var(--pink), var(--pink-deep));
+    color: #fff;
+    padding: 0.85rem 2.2rem; border: none; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+    letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+    text-decoration: none; font-weight: 400;
+    box-shadow: 0 4px 24px rgba(212,71,106,0.4);
+    transition: box-shadow 0.2s, transform 0.15s;
+  }
+  .btn-fill:hover { box-shadow: 0 6px 32px rgba(212,71,106,0.6); transform: translateY(-2px); }
+  .btn-line {
+    background: transparent; color: var(--pink-bright);
+    padding: 0.85rem 2.2rem; border: 1px solid rgba(212,71,106,0.4);
+    border-radius: 2px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; font-weight: 400;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  }
+  .btn-line:hover { border-color: var(--pink); background: var(--pink-pale); transform: translateY(-2px); }
+
+  /* hero visual */
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeUp 0.9s 0.3s both;
+  }
+  .stat-circle-wrap {
+    position: relative; width: 320px; height: 320px;
+  }
+  .circle-ring {
+    width: 100%; height: 100%;
+    border: 1px solid rgba(212,71,106,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    box-shadow: 0 0 60px rgba(212,71,106,0.12), inset 0 0 60px rgba(212,71,106,0.05);
+  }
+  .circle-ring::before {
+    content: '';
+    position: absolute; inset: 20px;
+    border: 1px dashed rgba(212,71,106,0.2);
+    border-radius: 50%;
+  }
+  .circle-inner { text-align: center; }
+  .circle-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; font-weight: 300;
+    color: var(--pink-bright); line-height: 1;
+    display: block;
+    text-shadow: 0 0 40px rgba(232,92,122,0.5);
+  }
+  .circle-unit {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); display: block; margin-top: 0.3rem;
+  }
+  .circle-sub {
+    font-size: 0.82rem; color: var(--muted);
+    max-width: 140px; line-height: 1.5; margin-top: 0.5rem;
+  }
+  .orbit-dot {
+    position: absolute; width: 8px; height: 8px;
+    background: var(--pink-bright); border-radius: 50%;
+    box-shadow: 0 0 12px var(--pink);
+    animation: orbit 8s linear infinite;
+  }
+  .orbit-dot:nth-child(2) { animation-delay: -2.6s; background: var(--gold); }
+  .orbit-dot:nth-child(3) { animation-delay: -5.3s; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px; background: var(--border);
+    margin: 0 4rem;
+    position: relative; z-index: 1;
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    padding: 5rem 4rem;
+    gap: 0;
+    position: relative; z-index: 1;
+  }
+  .strip-item {
+    padding: 2rem 3rem;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .strip-item:last-child { border-right: none; }
+  .strip-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300;
+    color: var(--pink-bright); line-height: 1; display: block;
+    text-shadow: 0 0 30px rgba(232,92,122,0.4);
+  }
+  .strip-label {
+    font-size: 0.8rem; color: var(--muted);
+    letter-spacing: 0.06em; margin-top: 0.5rem; line-height: 1.5;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 7rem 4rem; position: relative; z-index: 1; }
+  .section-tag {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--pink); display: flex; align-items: center; gap: 0.7rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-tag::before { content: ''; display: block; width: 24px; height: 1px; background: var(--pink); box-shadow: 0 0 8px var(--pink-glow); }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300;
+    line-height: 1.2; letter-spacing: -0.01em;
+    margin-bottom: 1.2rem; color: var(--text);
+  }
+  h2 em { font-style: italic; color: var(--pink-bright); text-shadow: 0 0 30px rgba(232,92,122,0.3); }
+  .lead { font-size: 1rem; color: var(--muted); line-height: 1.9; max-width: 540px; }
+
+  /* ── CAUSES ── */
+  .causes { background: var(--bg2); }
+  .causes-inner { max-width: 1100px; margin: 0 auto; }
+  .causes-header { margin-bottom: 4rem; }
+  .causes-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px; background: var(--border);
+  }
+  .cause-card {
+    background: var(--card);
+    padding: 2.5rem 2rem;
+    transition: background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .cause-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--pink), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .cause-card:hover { background: rgba(212,71,106,0.08); }
+  .cause-card:hover::after { opacity: 1; }
+  .cause-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; color: rgba(212,71,106,0.4); font-weight: 300;
+    letter-spacing: 0.1em; margin-bottom: 1.2rem; display: block;
+  }
+  .cause-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 400; margin-bottom: 0.7rem;
+    color: var(--text);
+  }
+  .cause-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.8; }
+
+  /* ── EFFECTS ── */
+  .effects-inner { max-width: 1100px; margin: 0 auto; }
+  .effects-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+  .effect-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 0; }
+  .effect-row {
+    display: grid; grid-template-columns: 48px 1fr;
+    gap: 1.5rem; padding: 1.8rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+    transition: background 0.2s;
+  }
+  .effect-row:first-child { border-top: 1px solid var(--border); }
+  .effect-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--pink-pale); border: 1px solid rgba(212,71,106,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .effect-title { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.3rem; color: var(--text); }
+  .effect-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+  .facts-column { padding-top: 5rem; }
+  .fact-block {
+    background: rgba(212,71,106,0.07);
+    border-left: 2px solid var(--pink);
+    padding: 1.8rem 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: inset 0 0 30px rgba(212,71,106,0.04);
+    transition: background 0.3s;
+  }
+  .fact-block:hover { background: rgba(212,71,106,0.12); }
+  .fact-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-style: italic; font-weight: 300;
+    color: var(--text); line-height: 1.4; margin-bottom: 0.5rem;
+  }
+  .fact-source { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ── PREVENTION ── */
+  .prevention { background: var(--bg2); }
+  .prevention-inner { max-width: 1100px; margin: 0 auto; }
+  .prev-header { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-bottom: 4rem; align-items: end; }
+  .prev-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .prev-card {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--card);
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  }
+  .prev-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--pink-deep), var(--pink-bright));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .prev-card:hover { border-color: rgba(212,71,106,0.4); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(212,71,106,0.15); }
+  .prev-card:hover::before { transform: scaleX(1); }
+  .prev-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+  .prev-title { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.5rem; color: var(--text); }
+  .prev-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.75; }
+
+  /* ── SUPPORT ── */
+  .support-inner { max-width: 1100px; margin: 0 auto; }
+  .support-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; align-items: center; }
+  .support-visual { position: relative; }
+  .support-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 3rem 2.5rem;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(212,71,106,0.08);
+  }
+  .support-card::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem; color: rgba(212,71,106,0.2);
+    position: absolute; top: -1rem; left: 1.5rem;
+    line-height: 1; pointer-events: none;
+  }
+  .support-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-style: italic; font-weight: 300;
+    line-height: 1.6; color: var(--text); margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .support-author { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .support-accent {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    width: 120px; height: 120px;
+    border: 1px solid rgba(212,71,106,0.2); border-radius: 50%;
+    box-shadow: 0 0 30px rgba(212,71,106,0.1);
+    pointer-events: none;
+  }
+  .support-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 2.5rem; }
+  .support-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid var(--border); background: var(--card);
+    text-decoration: none; color: var(--text);
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .support-link:hover { border-color: var(--pink); transform: translateX(4px); box-shadow: 0 4px 20px rgba(212,71,106,0.15); }
+  .support-link-icon { font-size: 1.2rem; }
+  .support-link-text { flex: 1; }
+  .support-link-name { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+  .support-link-desc { font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+  .support-link-arrow { color: var(--pink); font-size: 0.9rem; }
+
+  /* ── CTA ── */
+  .cta-band {
+    background: linear-gradient(135deg, #3d0820 0%, #5c1030 40%, #3d0820 100%);
+    padding: 6rem 4rem;
+    text-align: center;
+    position: relative; overflow: hidden; z-index: 1;
+    border-top: 1px solid rgba(212,71,106,0.3);
+    border-bottom: 1px solid rgba(212,71,106,0.3);
+  }
+  .cta-band::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(212,71,106,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-band h2 { color: #fff; margin-bottom: 1rem; position: relative; }
+  .cta-band h2 em { color: rgba(232,180,160,0.9); text-shadow: 0 0 20px rgba(232,180,160,0.4); }
+  .cta-band p { color: rgba(255,255,255,0.65); max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.8; position: relative; }
+  .btn-white {
+    background: rgba(255,255,255,0.95); color: var(--pink-deep);
+    padding: 0.9rem 2.5rem; border: none; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; font-weight: 500; text-decoration: none;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+    transition: opacity 0.2s, transform 0.15s;
+    position: relative;
+  }
+  .btn-white:hover { opacity: 0.92; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 3rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    background: var(--bg2);
+    position: relative; z-index: 1;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1.3rem; color: var(--pink-bright);
+    text-shadow: 0 0 20px var(--pink-glow);
+  }
+  footer p { font-size: 0.78rem; color: var(--muted); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 0.78rem; color: var(--muted); text-decoration: none; letter-spacing: 0.06em; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--pink-bright); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes orbit {
+    from { transform: rotate(0deg) translateX(159px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(159px) rotate(-360deg); }
+  }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .d1 { transition-delay: 0.1s; }
+  .d2 { transition-delay: 0.2s; }
+  .d3 { transition-delay: 0.3s; }
+  .d4 { transition-delay: 0.4s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    .hero-visual { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .stats-strip { grid-template-columns: 1fr; }
+    .strip-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .effects-layout, .support-layout, .prev-header { grid-template-columns: 1fr; gap: 2rem; }
+    .divider { margin: 0 1.5rem; }
+    footer { flex-direction: column; text-align: center; }
+    .cta-band { padding: 5rem 1.5rem; }
+  }
+
+  /* ── MOUSE GLOW ── */
+  .mouse-glow {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,71,106,0.18) 0%, rgba(180,40,80,0.08) 40%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.4s ease;
+    mix-blend-mode: screen;
+    filter: blur(8px);
+  }
+
+  /* ── AMBIENT BG ANIMATION ── */
+  .bg-orb {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(80px);
+    opacity: 0.6;
+  }
+  .bg-orb-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(160,30,70,0.35), transparent 70%);
+    top: -100px; left: -100px;
+    animation: orbFloat1 12s ease-in-out infinite alternate;
+  }
+  .bg-orb-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(212,71,106,0.25), transparent 70%);
+    top: 30%; right: -80px;
+    animation: orbFloat2 15s ease-in-out infinite alternate;
+  }
+  .bg-orb-3 {
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(100,10,40,0.4), transparent 70%);
+    bottom: 10%; left: 20%;
+    animation: orbFloat3 10s ease-in-out infinite alternate;
+  }
+  .bg-orb-4 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(232,92,122,0.15), transparent 70%);
+    bottom: 30%; right: 15%;
+    animation: orbFloat1 18s ease-in-out infinite alternate;
+  }
+  @keyframes orbFloat1 {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(60px, 80px) scale(1.15); }
+  }
+  @keyframes orbFloat2 {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(-80px, 60px) scale(1.2); }
+  }
+  @keyframes orbFloat3 {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(50px, -70px) scale(1.1); }
+  }
+
+  /* hover glow on cards */
+  .cause-card, .prev-card, .support-link, .effect-row, .fact-block {
+    transition: background 0.3s, border-color 0.3s, transform 0.3s, box-shadow 0.3s !important;
+  }
+  .cause-card:hover {
+    box-shadow: 0 0 40px rgba(212,71,106,0.25), 0 8px 30px rgba(0,0,0,0.4) !important;
+  }
+  .prev-card:hover {
+    box-shadow: 0 0 40px rgba(212,71,106,0.3), 0 12px 40px rgba(0,0,0,0.5) !important;
+  }
+  .support-link:hover {
+    box-shadow: 0 0 30px rgba(212,71,106,0.2) !important;
+  }
+  .fact-block:hover {
+    box-shadow: inset 0 0 40px rgba(212,71,106,0.1), 0 0 30px rgba(212,71,106,0.15) !important;
+  }
+  .strip-item {
+    transition: background 0.3s;
+  }
+  .strip-item:hover {
+    background: rgba(212,71,106,0.06);
+  }
+  .strip-item:hover .strip-num {
+    text-shadow: 0 0 50px rgba(232,92,122,0.8) !important;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+<div class="bg-orb bg-orb-4"></div>
+<div class="mouse-glow" id="mouseGlow" style="opacity:0;left:-300px;top:-300px"></div>
+<nav>
+  <div class="logo">her story</div>
+  <ul>
+    <li><a href="#causes">Causes</a></li>
+    <li><a href="#effects">Effects</a></li>
+    <li><a href="#prevention">Prevention</a></li>
+    <li><a href="#support">Support</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-kicker">Teenage Pregnancy Awareness</div>
+    <h1>
+      Every girl<br>
+      <em>deserves a future.</em>
+    </h1>
+    <p class="hero-body">
+      Teenage pregnancy affects millions of young women worldwide — shaping their education, health, and opportunities. Awareness is the first step toward change.
+    </p>
+    <div class="hero-actions">
+      <a href="#causes" class="btn-fill">Learn the Facts</a>
+      <a href="#support" class="btn-line">Find Support</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="stat-circle-wrap">
+      <div class="circle-ring">
+        <div class="orbit-dot"></div>
+        <div class="orbit-dot"></div>
+        <div class="orbit-dot"></div>
+        <div class="circle-inner">
+          <span class="circle-num">21M</span>
+          <span class="circle-unit">girls per year</span>
+          <p class="circle-sub">become pregnant in developing regions</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<div class="stats-strip">
+  <div class="strip-item reveal d1">
+    <span class="strip-num">16M</span>
+    <div class="strip-label">Girls aged 15–19 give birth<br>every year globally</div>
+  </div>
+  <div class="strip-item reveal d2">
+    <span class="strip-num">2nd</span>
+    <div class="strip-label">Leading cause of death<br>for girls aged 15–19 worldwide</div>
+  </div>
+  <div class="strip-item reveal d3">
+    <span class="strip-num">50%</span>
+    <div class="strip-label">Of teen mothers do not<br>complete high school</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<section class="causes" id="causes">
+  <div class="causes-inner">
+    <div class="causes-header reveal">
+      <div class="section-tag">Understanding the Roots</div>
+      <h2>Why it <em>happens</em></h2>
+      <p class="lead">Teenage pregnancy is rarely a single cause — it emerges from a complex mix of social, educational, and environmental factors.</p>
+    </div>
+    <div class="causes-grid">
+      <div class="cause-card reveal d1">
+        <span class="cause-num">01</span>
+        <div class="cause-title">Lack of Education</div>
+        <div class="cause-desc">Many teens lack access to comprehensive sexual health education, leaving them without the knowledge to make informed decisions about their bodies.</div>
+      </div>
+      <div class="cause-card reveal d2">
+        <span class="cause-num">02</span>
+        <div class="cause-title">Peer Pressure</div>
+        <div class="cause-desc">Social pressure to conform, be accepted, or demonstrate maturity can lead young people into situations they aren't emotionally prepared for.</div>
+      </div>
+      <div class="cause-card reveal d3">
+        <span class="cause-num">03</span>
+        <div class="cause-title">Poverty & Inequality</div>
+        <div class="cause-desc">Girls in low-income households face higher risk due to limited access to healthcare, education, and opportunities to build a future outside early motherhood.</div>
+      </div>
+      <div class="cause-card reveal d1">
+        <span class="cause-num">04</span>
+        <div class="cause-title">Family Environment</div>
+        <div class="cause-desc">Growing up without a stable support system, open communication, or positive role models increases vulnerability to early pregnancy.</div>
+      </div>
+      <div class="cause-card reveal d2">
+        <span class="cause-num">05</span>
+        <div class="cause-title">Limited Access to Healthcare</div>
+        <div class="cause-desc">Without accessible, affordable contraception and reproductive health services, teens cannot effectively protect themselves even when they want to.</div>
+      </div>
+      <div class="cause-card reveal d3">
+        <span class="cause-num">06</span>
+        <div class="cause-title">Gender-Based Violence</div>
+        <div class="cause-desc">A significant portion of teenage pregnancies result from coercion, abuse, or exploitation — a reality that demands urgent attention and action.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="effects">
+  <div class="effects-inner">
+    <div class="effects-layout">
+      <div>
+        <div class="reveal">
+          <div class="section-tag">The Impact</div>
+          <h2>How it <em>changes lives</em></h2>
+          <p class="lead">The consequences of teenage pregnancy ripple across health, education, and emotional wellbeing — often lasting a lifetime.</p>
+        </div>
+        <div class="effect-list">
+          <div class="effect-row reveal d1">
+            <div class="effect-icon">🎓</div>
+            <div>
+              <div class="effect-title">Interrupted Education</div>
+              <div class="effect-desc">Teen mothers are far less likely to finish school, limiting their career opportunities and long-term financial independence.</div>
+            </div>
+          </div>
+          <div class="effect-row reveal d2">
+            <div class="effect-icon">🏥</div>
+            <div>
+              <div class="effect-title">Health Risks</div>
+              <div class="effect-desc">Young bodies are not fully developed for pregnancy. Complications like preeclampsia and anemia are significantly more common in teen mothers.</div>
+            </div>
+          </div>
+          <div class="effect-row reveal d3">
+            <div class="effect-icon">💭</div>
+            <div>
+              <div class="effect-title">Mental Health Struggles</div>
+              <div class="effect-desc">Depression, anxiety, and social isolation are common among teen parents, who often face stigma and lack adequate emotional support.</div>
+            </div>
+          </div>
+          <div class="effect-row reveal d4">
+            <div class="effect-icon">👶</div>
+            <div>
+              <div class="effect-title">Impact on the Child</div>
+              <div class="effect-desc">Children of teen mothers face higher risks of low birth weight, developmental delays, and are more likely to experience teen pregnancy themselves.</div>
+            </div>
+          </div>
+          <div class="effect-row reveal">
+            <div class="effect-icon">💰</div>
+            <div>
+              <div class="effect-title">Economic Consequences</div>
+              <div class="effect-desc">Teen parenthood often leads to long-term economic hardship, with families caught in cycles of poverty that are difficult to escape.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="facts-column reveal">
+        <div class="fact-block">
+          <div class="fact-quote">"Adolescent girls who become pregnant are often denied the chance to reach their full potential."</div>
+          <div class="fact-source">— World Health Organization</div>
+        </div>
+        <div class="fact-block">
+          <div class="fact-quote">"Pregnancy is the leading cause of school dropout among girls in developing countries."</div>
+          <div class="fact-source">— UNICEF</div>
+        </div>
+        <div class="fact-block">
+          <div class="fact-quote">"With the right support, teen mothers can and do build successful, fulfilling lives."</div>
+          <div class="fact-source">— CDC, 2023</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prevention" id="prevention">
+  <div class="prevention-inner">
+    <div class="prev-header">
+      <div class="reveal">
+        <div class="section-tag">What We Can Do</div>
+        <h2>Prevention <em>starts here</em></h2>
+      </div>
+      <p class="lead reveal">Prevention isn't about restriction — it's about empowering young people with knowledge, access, and confidence to make healthy choices.</p>
+    </div>
+    <div class="prev-grid">
+      <div class="prev-card reveal d1">
+        <div class="prev-icon">📚</div>
+        <div class="prev-title">Comprehensive Sex Education</div>
+        <div class="prev-desc">Age-appropriate, evidence-based education that covers consent, contraception, relationships, and reproductive health in an honest, non-judgmental way.</div>
+      </div>
+      <div class="prev-card reveal d2">
+        <div class="prev-icon">💬</div>
+        <div class="prev-title">Open Family Communication</div>
+        <div class="prev-desc">Parents who talk openly about sex, relationships, and values with their children significantly reduce teen pregnancy rates in their families.</div>
+      </div>
+      <div class="prev-card reveal d3">
+        <div class="prev-icon">🏛️</div>
+        <div class="prev-title">Access to Healthcare</div>
+        <div class="prev-desc">Ensuring teens have confidential, affordable access to contraception and reproductive health services without stigma or barriers.</div>
+      </div>
+      <div class="prev-card reveal d1">
+        <div class="prev-icon">🌱</div>
+        <div class="prev-title">Economic Empowerment</div>
+        <div class="prev-desc">Girls with educational and career opportunities are significantly less likely to become pregnant as teens. Investing in girls' futures works.</div>
+      </div>
+      <div class="prev-card reveal d2">
+        <div class="prev-icon">🤝</div>
+        <div class="prev-title">Community Support Programs</div>
+        <div class="prev-desc">Youth centres, mentorship programs, and safe spaces give teens belonging, guidance, and a network of caring adults to turn to.</div>
+      </div>
+      <div class="prev-card reveal d3">
+        <div class="prev-icon">⚖️</div>
+        <div class="prev-title">Policy & Legal Protection</div>
+        <div class="prev-desc">Laws that protect girls from early marriage, exploitation, and coercion — and enforce them — are fundamental to reducing teenage pregnancy.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="support">
+  <div class="support-inner">
+    <div class="support-layout">
+      <div class="reveal">
+        <div class="section-tag">You Are Not Alone</div>
+        <h2>Finding <em>support</em></h2>
+        <p class="lead" style="margin-bottom:0">If you or someone you know is facing an unplanned teen pregnancy, reaching out is the bravest and most important first step.</p>
+        <div class="support-links">
+          <a href="#" class="support-link">
+            <span class="support-link-icon">📞</span>
+            <span class="support-link-text">
+              <div class="support-link-name">National Teen Pregnancy Helpline</div>
+              <div class="support-link-desc">Free, confidential support and guidance</div>
+            </span>
+            <span class="support-link-arrow">→</span>
+          </a>
+          <a href="#" class="support-link">
+            <span class="support-link-icon">🏥</span>
+            <span class="support-link-text">
+              <div class="support-link-name">Planned Parenthood</div>
+              <div class="support-link-desc">Healthcare, counselling, and options</div>
+            </span>
+            <span class="support-link-arrow">→</span>
+          </a>
+          <a href="#" class="support-link">
+            <span class="support-link-icon">🎓</span>
+            <span class="support-link-text">
+              <div class="support-link-name">School Completion Programs</div>
+              <div class="support-link-desc">Resources to continue education as a teen parent</div>
+            </span>
+            <span class="support-link-arrow">→</span>
+          </a>
+          <a href="#" class="support-link">
+            <span class="support-link-icon">💬</span>
+            <span class="support-link-text">
+              <div class="support-link-name">Peer Support Communities</div>
+              <div class="support-link-desc">Connect with others who understand your experience</div>
+            </span>
+            <span class="support-link-arrow">→</span>
+          </a>
+        </div>
+      </div>
+      <div class="support-visual reveal">
+        <div class="support-card">
+          <div class="support-quote">
+            "I didn't have a plan. But I had people who believed in me — and that changed everything."
+          </div>
+          <div class="support-author">Maria, 19 — teen mother & college student</div>
+        </div>
+        <div class="support-accent"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <h2>Be part of <em>the change.</em></h2>
+  <p>Share this page, support a young woman in your life, or advocate for better education and healthcare in your community.</p>
+  <a href="#" class="btn-white" onclick="shareIt(event)">Share This Page</a>
+</div>
+
+<footer>
+  <div class="footer-logo">her story</div>
+  <p>© 2025 Her Story. A teenage pregnancy awareness campaign.</p>
+  <div class="footer-links">
+    <a href="#causes">Causes</a>
+    <a href="#effects">Effects</a>
+    <a href="#prevention">Prevention</a>
+    <a href="#support">Support</a>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  function shareIt(e) {
+    e.preventDefault();
+    if (navigator.share) {
+      navigator.share({ title: 'Her Story — Teenage Pregnancy Awareness', text: 'Every girl deserves a future.', url: window.location.href });
+    } else {
+      navigator.clipboard.writeText(window.location.href).then(() => alert('Link copied!'));
+    }
+  }
+
+  /* ---- Mouse glow ---- */
+  const glow = document.getElementById('mouseGlow');
+  let glowX = window.innerWidth/2, glowY = window.innerHeight/2;
+  let currentX = glowX, currentY = glowY;
+  let isMoving = false, fadeTimer;
+
+  document.addEventListener('mousemove', e => {
+    glowX = e.clientX;
+    glowY = e.clientY;
+    glow.style.opacity = '1';
+    clearTimeout(fadeTimer);
+    fadeTimer = setTimeout(() => { glow.style.opacity = '0'; }, 2000);
+    isMoving = true;
+  });
+
+  (function animateGlow() {
+    currentX += (glowX - currentX) * 0.06;
+    currentY += (glowY - currentY) * 0.06;
+    glow.style.left = currentX + 'px';
+    glow.style.top = currentY + 'px';
+    requestAnimationFrame(animateGlow);
+  })();
+
+  /* pulse glow on hover over sections */
+  document.querySelectorAll('section, .stats-strip, .cta-band').forEach(sec => {
+    sec.addEventListener('mouseenter', () => {
+      glow.style.width = '800px';
+      glow.style.height = '800px';
+    });
+    sec.addEventListener('mouseleave', () => {
+      glow.style.width = '600px';
+      glow.style.height = '600px';
+    });
+  });
+
+</script>
+</body>
+</html>
